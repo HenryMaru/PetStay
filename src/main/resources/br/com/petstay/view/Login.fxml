@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
+
+<StackPane prefHeight="640.0" prefWidth="960.0" styleClass="tela-login" stylesheets="@../css/estilo.css"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="br.com.petstay.controller.LoginController">
+    <VBox fx:id="cartao" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="380.0"
+          spacing="10.0" styleClass="cartao-login">
+        <Group>
+            <Ellipse centerX="24.0" centerY="32.0" radiusX="13.0" radiusY="10.5" styleClass="logo-pata"/>
+            <Circle centerX="9.0" centerY="17.0" radius="5.5" styleClass="logo-pata"/>
+            <Circle centerX="18.5" centerY="8.0" radius="5.5" styleClass="logo-pata"/>
+            <Circle centerX="29.5" centerY="8.0" radius="5.5" styleClass="logo-pata"/>
+            <Circle centerX="39.0" centerY="17.0" radius="5.5" styleClass="logo-pata"/>
+        </Group>
+        <Label styleClass="login-titulo" text="PetStay"/>
+        <Label styleClass="login-subtitulo" text="Pet Shop &amp; Hotel para Cães"/>
+
+        <VBox spacing="6.0">
+            <VBox.margin>
+                <Insets top="14.0"/>
+            </VBox.margin>
+            <Label styleClass="rotulo-campo" text="Usuário"/>
+            <TextField fx:id="txtLogin" promptText="Digite seu usuário"/>
+            <Label styleClass="rotulo-campo" text="Senha">
+                <VBox.margin>
+                    <Insets top="6.0"/>
+                </VBox.margin>
+            </Label>
+            <PasswordField fx:id="txtSenha" promptText="Digite sua senha"/>
+        </VBox>
+
+        <Label fx:id="lblErro" styleClass="mensagem-erro" wrapText="true"/>
+        <Button fx:id="btnEntrar" defaultButton="true" maxWidth="1.7976931348623157E308" onAction="#entrar"
+                styleClass="botao-primario" text="Entrar"/>
+        <Label styleClass="dica" text="Usuários de demonstração:&#10;admin / admin123  (administrador)&#10;atendente / atende123  (atendente)" textAlignment="CENTER" wrapText="true">
+            <VBox.margin>
+                <Insets top="8.0"/>
+            </VBox.margin>
+        </Label>
+    </VBox>
+</StackPane>
