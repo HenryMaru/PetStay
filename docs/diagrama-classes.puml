@@ -1,0 +1,163 @@
+@startuml diagrama-classes
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #264653
+  ArrowColor #264653
+  HeaderBackgroundColor #D9EFEC
+}
+skinparam enum {
+  BackgroundColor #FFF4E8
+  BorderColor #B25E09
+}
+title PetStay - Diagrama de classes (entidades JPA)
+
+interface Identificavel {
+  + getId() : Long
+}
+
+class Usuario <<Entity>> {
+  - id : Long
+  - login : String
+  - nome : String
+  - senhaHash : String
+  - salt : String
+  - perfil : Perfil
+  + isAdministrador() : boolean
+}
+
+class Tutor <<Entity>> {
+  - id : Long
+  - nome : String
+  - cpf : String
+  - telefone : String
+  - email : String
+  - endereco : String
+  - dataCadastro : LocalDate
+  + adicionarPet(pet : Pet) : void
+}
+
+class Pet <<Entity>> {
+  - id : Long
+  - nome : String
+  - especie : Especie
+  - raca : String
+  - porte : Porte
+  - dataNascimento : LocalDate
+  - peso : Double
+  - observacoes : String
+  + isCao() : boolean
+  + getIdadeDescricao() : String
+}
+
+class Servico <<Entity>> {
+  - id : Long
+  - nome : String
+  - descricao : String
+  - preco : BigDecimal
+  - duracaoMinutos : Integer
+  - ativo : boolean
+}
+
+class Acomodacao <<Entity>> {
+  - id : Long
+  - identificacao : String
+  - porteMaximo : Porte
+  - valorDiaria : BigDecimal
+  - descricao : String
+  - ativa : boolean
+  + comporta(pet : Pet) : boolean
+}
+
+class Reserva <<Entity>> {
+  - id : Long
+  - dataEntrada : LocalDate
+  - dataSaida : LocalDate
+  - valorDiaria : BigDecimal
+  - status : StatusReserva
+  - observacoes : String
+  - dataCriacao : LocalDateTime
+  - dataCheckIn : LocalDateTime
+  - dataCheckOut : LocalDateTime
+  + getQuantidadeDiarias() : long
+  + getValorHospedagem() : BigDecimal
+  + getValorServicos() : BigDecimal
+  + getValorTotal() : BigDecimal
+  + adicionarItem(item : ItemReserva) : void
+}
+
+class ItemReserva <<Entity>> {
+  - id : Long
+  - quantidade : int
+  - valorUnitario : BigDecimal
+  + getSubtotal() : BigDecimal
+}
+
+class Agendamento <<Entity>> {
+  - id : Long
+  - dataHora : LocalDateTime
+  - valor : BigDecimal
+  - status : StatusAgendamento
+  - observacoes : String
+}
+
+enum Especie {
+  CAO
+  GATO
+  OUTRO
+}
+
+enum Porte {
+  PEQUENO
+  MEDIO
+  GRANDE
+  + comporta(portePet : Porte) : boolean
+}
+
+enum StatusReserva {
+  RESERVADA
+  EM_ANDAMENTO
+  FINALIZADA
+  CANCELADA
+}
+
+enum StatusAgendamento {
+  AGENDADO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum Perfil {
+  ADMINISTRADOR
+  ATENDENTE
+}
+
+Tutor "1" *-- "0..*" Pet : pets\n@OneToMany / @ManyToOne
+Pet "1" <-- "0..*" Reserva : pet\n@ManyToOne
+Acomodacao "1" <-- "0..*" Reserva : acomodacao\n@ManyToOne
+Reserva "1" *-- "0..*" ItemReserva : itens\n@OneToMany (cascade ALL)
+Servico "1" <-- "0..*" ItemReserva : servico\n@ManyToOne
+Pet "1" <-- "0..*" Agendamento : pet\n@ManyToOne
+Servico "1" <-- "0..*" Agendamento : servico\n@ManyToOne
+
+Pet ..> Especie
+Pet ..> Porte
+Acomodacao ..> Porte
+Reserva ..> StatusReserva
+Agendamento ..> StatusAgendamento
+Usuario ..> Perfil
+
+Identificavel <|.. Usuario
+Identificavel <|.. Tutor
+Identificavel <|.. Pet
+Identificavel <|.. Servico
+Identificavel <|.. Acomodacao
+Identificavel <|.. Reserva
+Identificavel <|.. ItemReserva
+Identificavel <|.. Agendamento
+@enduml
