@@ -93,11 +93,6 @@
     -fx-padding: 10 14 10 14;
     -fx-background-radius: 8;
     -fx-cursor: hand;
-    -fx-graphic-text-gap: 10;
-}
-
-.botao-menu .icone {
-    -fx-fill: #8fb3b0;
 }
 
 .botao-menu:hover {
@@ -108,10 +103,6 @@
     -fx-background-color: -cor-primaria;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-}
-
-.botao-menu:selected .icone {
-    -fx-fill: white;
 }
 
 .usuario-logado {
