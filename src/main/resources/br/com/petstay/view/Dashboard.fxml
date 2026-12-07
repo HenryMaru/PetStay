@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" styleClass="tela" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.petstay.controller.DashboardController">
+    <VBox spacing="18.0" styleClass="tela">
+        <HBox alignment="CENTER_LEFT">
+            <VBox spacing="2.0">
+                <Label styleClass="titulo-tela" text="Painel"/>
+                <Label fx:id="lblSaudacao" styleClass="subtitulo-tela"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button minWidth="-Infinity" onAction="#atualizar" styleClass="botao-secundario" text="Atualizar"/>
+        </HBox>
+
+        <HBox spacing="14.0">
+            <VBox styleClass="indicador,destaque" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="HÓSPEDES AGORA"/>
+                <Label fx:id="lblHospedes" styleClass="indicador-valor"/>
+                <ProgressBar fx:id="barraOcupacao" maxWidth="1.7976931348623157E308" prefHeight="10.0"/>
+                <Label fx:id="lblOcupacao" styleClass="indicador-detalhe" wrapText="true"/>
+            </VBox>
+            <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="FATURAMENTO (MÊS)"/>
+                <Label fx:id="lblFaturamento" styleClass="indicador-valor"/>
+                <Label styleClass="indicador-detalhe" text="Hotel + pet shop"/>
+            </VBox>
+            <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="PET SHOP HOJE"/>
+                <Label fx:id="lblAgendaHoje" styleClass="indicador-valor"/>
+                <Label styleClass="indicador-detalhe" text="Atendimentos agendados"/>
+            </VBox>
+            <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="TUTORES"/>
+                <Label fx:id="lblTutores" styleClass="indicador-valor"/>
+                <Label styleClass="indicador-detalhe" text="Clientes cadastrados"/>
+            </VBox>
+            <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="PETS"/>
+                <Label fx:id="lblPets" styleClass="indicador-valor"/>
+                <Label styleClass="indicador-detalhe" text="Animais cadastrados"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="14.0">
+            <VBox styleClass="cartao" HBox.hgrow="ALWAYS">
+                <PieChart fx:id="graficoStatus" labelsVisible="false" legendSide="RIGHT" prefHeight="270.0"
+                          title="Reservas por status"/>
+            </VBox>
+            <VBox styleClass="cartao" HBox.hgrow="ALWAYS">
+                <BarChart fx:id="graficoFaturamento" legendVisible="false" prefHeight="270.0"
+                          title="Faturamento - últimos 6 meses">
+                    <xAxis>
+                        <CategoryAxis side="BOTTOM"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="R$" side="LEFT"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="14.0">
+            <VBox spacing="10.0" styleClass="cartao" HBox.hgrow="ALWAYS">
+                <Label styleClass="secao-titulo" text="Movimentação do hotel hoje"/>
+                <ListView fx:id="listaMovimentacao" prefHeight="150.0"/>
+            </VBox>
+            <VBox spacing="10.0" styleClass="cartao" HBox.hgrow="ALWAYS">
+                <Label styleClass="secao-titulo" text="Agenda do pet shop hoje"/>
+                <ListView fx:id="listaAgenda" prefHeight="150.0"/>
+            </VBox>
+        </HBox>
+        <padding>
+            <Insets bottom="22.0" left="26.0" right="26.0" top="22.0"/>
+        </padding>
+    </VBox>
+</ScrollPane>
