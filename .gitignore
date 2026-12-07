@@ -1,0 +1,29 @@
+# Build
+target/
+dist/
+out/
+build/
+
+# Banco de dados local (gerado automaticamente na primeira execução)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+nbproject/private/
+nbactions.xml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs e exportações
+*.log
+exportacoes/
