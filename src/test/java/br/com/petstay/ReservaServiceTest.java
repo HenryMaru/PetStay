@@ -120,6 +120,45 @@ class ReservaServiceTest {
         assertThrows(ValidacaoException.class, () -> new TutorService().salvar(duplicado));
     }
 
+    @Test
+    void editarTutorNaoRemoveSeusPets() {
+        TutorService tutorService = new TutorService();
+        Tutor original = tutorService.listarTodos().stream().filter(t -> t.getNome().startsWith("Mariana")).findFirst().orElseThrow();
+        int petsAntes = petService.listarPorTutor(original.getId()).size();
+
+        // A tela monta um novo objeto com o mesmo id (como em TutorController.montarEntidade)
+        Tutor editado = new Tutor("Mariana Costa Silva", original.getCpf(), original.getTelefone(), original.getEmail(), null);
+        editado.setId(original.getId());
+        editado.setDataCadastro(original.getDataCadastro());
+        tutorService.salvar(editado);
+
+        assertEquals(petsAntes, petService.listarPorTutor(original.getId()).size());
+        assertTrue(tutorService.listarTodos().stream().anyMatch(t -> t.getNome().equals("Mariana Costa Silva")));
+    }
+
+    @Test
+    void editarReservaSubstituiOsServicos() {
+        Reserva original = reservaService.listarTodas().stream()
+                .filter(r -> r.getStatus() == StatusReserva.EM_ANDAMENTO && r.getItens().size() == 2)
+                .findFirst().orElseThrow();
+        Servico adestramento = new ServicoService().listarAtivos().stream()
+                .filter(s -> s.getNome().startsWith("Adestramento")).findFirst().orElseThrow();
+
+        // Mesmo procedimento do formulário: nova instância, mantém 1 item e adiciona outro
+        Reserva editada = novaReserva(original.getPet(), original.getAcomodacao(), original.getDataEntrada(), original.getDataSaida().plusDays(1));
+        editada.setId(original.getId());
+        editada.setStatus(original.getStatus());
+        editada.setDataCriacao(original.getDataCriacao());
+        editada.setValorDiaria(original.getValorDiaria());
+        editada.adicionarItem(original.getItens().get(0).copiar());
+        editada.adicionarItem(new ItemReserva(adestramento, 1));
+        Reserva salva = reservaService.salvar(editada, original);
+
+        assertEquals(2, salva.getItens().size());
+        assertTrue(salva.getItens().stream().anyMatch(i -> i.getServico().equals(adestramento)));
+        assertEquals(original.getQuantidadeDiarias() + 1, salva.getQuantidadeDiarias());
+    }
+
     private Pet caoPorNome(String nome) {
         return petService.listarCaes().stream().filter(p -> p.getNome().equals(nome)).findFirst().orElseThrow();
     }
