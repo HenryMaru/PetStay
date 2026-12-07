@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <persistence-unit name="petstayPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>br.com.petstay.model.Usuario</class>
+        <class>br.com.petstay.model.Tutor</class>
+        <class>br.com.petstay.model.Pet</class>
+        <class>br.com.petstay.model.Servico</class>
+        <class>br.com.petstay.model.Acomodacao</class>
+        <class>br.com.petstay.model.Reserva</class>
+        <class>br.com.petstay.model.ItemReserva</class>
+        <class>br.com.petstay.model.Agendamento</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+            <!-- A URL pode ser sobrescrita pela propriedade de sistema "petstay.db" (ver JPAUtil) -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:petstay.db?foreign_keys=on"/>
+
+            <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
+            <!-- Cria/atualiza as tabelas automaticamente a partir das entidades -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <!-- SQLite aceita apenas um escritor por vez -->
+            <property name="hibernate.connection.pool_size" value="1"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
