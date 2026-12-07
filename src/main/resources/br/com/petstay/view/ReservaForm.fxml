@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="860.0" spacing="14.0" styleClass="tela" stylesheets="@../css/estilo.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.petstay.controller.ReservaFormController">
+    <VBox spacing="2.0">
+        <Label fx:id="lblTitulo" styleClass="titulo-tela" text="Nova reserva"/>
+        <Label styleClass="subtitulo-tela" text="Apenas cães são hospedados. As acomodações listadas comportam o porte do pet e estão livres no período."/>
+    </VBox>
+
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+        <VBox prefWidth="390.0" spacing="10.0" styleClass="cartao">
+            <Label styleClass="secao-titulo" text="1. Hóspede e período"/>
+            <GridPane hgap="10.0" vgap="5.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+                </columnConstraints>
+                <Label styleClass="rotulo-campo" text="Cão *" GridPane.columnSpan="2"/>
+                <ComboBox fx:id="cmbPet" maxWidth="1.7976931348623157E308" promptText="Selecione o cão"
+                          GridPane.columnSpan="2" GridPane.rowIndex="1"/>
+                <Label fx:id="lblInfoPet" minHeight="-Infinity" styleClass="dica" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+                <Label styleClass="rotulo-campo" text="Entrada *" GridPane.rowIndex="3"/>
+                <DatePicker fx:id="dpEntrada" maxWidth="1.7976931348623157E308" promptText="dd/mm/aaaa" GridPane.rowIndex="4"/>
+                <Label styleClass="rotulo-campo" text="Saída *" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <DatePicker fx:id="dpSaida" maxWidth="1.7976931348623157E308" promptText="dd/mm/aaaa"
+                            GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label styleClass="rotulo-campo" text="Acomodação *" GridPane.columnSpan="2" GridPane.rowIndex="5"/>
+                <ComboBox fx:id="cmbAcomodacao" maxWidth="1.7976931348623157E308" promptText="Selecione a acomodação"
+                          GridPane.columnSpan="2" GridPane.rowIndex="6"/>
+                <Label fx:id="lblDisponibilidade" minHeight="-Infinity" styleClass="dica" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="7"/>
+                <Label styleClass="rotulo-campo" text="Observações e cuidados"
+                       GridPane.columnSpan="2" GridPane.rowIndex="8"/>
+                <TextArea fx:id="txtObservacoes" promptText="Alimentação, remédios, contato de emergência..." prefRowCount="4" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="9"/>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="10.0" styleClass="cartao" HBox.hgrow="ALWAYS">
+            <Label styleClass="secao-titulo" text="2. Serviços adicionais"/>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <ComboBox fx:id="cmbServico" maxWidth="1.7976931348623157E308" promptText="Serviço" HBox.hgrow="ALWAYS"/>
+                <Spinner fx:id="spnQuantidade" editable="true" minWidth="-Infinity" prefWidth="75.0"/>
+                <Button minWidth="-Infinity" fx:id="btnAdicionarServico" onAction="#adicionarServico" styleClass="botao-secundario" text="Adicionar"/>
+            </HBox>
+            <ListView fx:id="listaItens" prefHeight="150.0" VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label styleClass="secao-titulo" text="3. Resumo"/>
+            <GridPane hgap="10.0" vgap="6.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints halignment="RIGHT"/>
+                </columnConstraints>
+                <Label fx:id="lblDiarias" text="Diárias"/>
+                <Label fx:id="lblValorHospedagem" GridPane.columnIndex="1"/>
+                <Label text="Serviços adicionais" GridPane.rowIndex="1"/>
+                <Label fx:id="lblValorServicos" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label styleClass="secao-titulo" text="Total da reserva" GridPane.rowIndex="2"/>
+                <Label fx:id="lblValorTotal" styleClass="indicador-valor" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+        </VBox>
+    </HBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button minWidth="-Infinity" cancelButton="true" onAction="#cancelar" styleClass="botao-secundario" text="Cancelar"/>
+        <Button minWidth="-Infinity" fx:id="btnSalvar" defaultButton="true" onAction="#salvar" styleClass="botao-primario" text="Salvar reserva"/>
+    </HBox>
+    <padding>
+        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0"/>
+    </padding>
+</VBox>
