@@ -9,7 +9,7 @@ Aplicação desktop desenvolvida em **Java 17 + JavaFX + JPA/Hibernate + SQLite*
 
 ## Vídeo de apresentação
 
-▶️ **[Assistir no YouTube](https://youtu.be/COLOQUE-AQUI-O-LINK)** *(vídeo não listado, até 5 minutos)*
+▶️ **[Assistir no YouTube](https://www.youtube.com/watch?v=0ljaYUNb_T0)** *(vídeo não listado, até 5 minutos)*
 
 ---
 
@@ -156,7 +156,7 @@ FXML (view) ──► Controller ──► Service (regras/validação) ──�
 ### Executando pelo terminal
 
 ```bash
-git clone https://github.com/SEU-USUARIO/petstay.git
+git clone https://github.com/HenryMaru/petstay.git
 ```
 
 ```bash
